@@ -345,6 +345,9 @@ function App() {
                 className="player-card"
                 onClick={() => {
                   setSelectedId(player.id)
+                  if (window.innerWidth <= 768) {
+                    setViewMode('detail')
+                  }
                 }}
               >
                 <div className="card-head">
@@ -647,6 +650,9 @@ function App() {
                 className="favorite-card"
                 onClick={() => {
                   setSelectedId(player.id)
+                  if (window.innerWidth <= 768) {
+                    setViewMode('detail')
+                  }
                 }}
               >
                 <div className="favorite-main">
@@ -856,6 +862,22 @@ function App() {
               className={`sidebar-tab ${viewMode === 'dashboard' ? 'active' : ''}`}
               onClick={() => setViewMode('dashboard')}
             >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="tab-icon"
+              >
+                <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
+                <path d="M12 12 2.1 12.1" />
+                <path d="M12 12 18.4 5.6" />
+                <path d="M12 12 5.6 18.4" />
+              </svg>
               AI 추천
             </button>
             <button
@@ -863,6 +885,20 @@ function App() {
               className={`sidebar-tab ${viewMode === 'search' ? 'active' : ''}`}
               onClick={() => setViewMode('search')}
             >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="tab-icon"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
               선수 검색
             </button>
             <button
@@ -870,12 +906,29 @@ function App() {
               className={`sidebar-tab ${viewMode === 'favorites' ? 'active' : ''}`}
               onClick={() => setViewMode('favorites')}
             >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="tab-icon"
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
               관심 선수
             </button>
           </nav>
         </aside>
 
         <main className="main">
+          <header className="mobile-header">
+            <p className="eyebrow">Football Connect</p>
+            <h1>Youth Radar</h1>
+          </header>
           {viewMode === 'dashboard' && renderDashboard()}
           {viewMode === 'search' && renderSearch()}
           {viewMode === 'favorites' && renderFavorites()}
